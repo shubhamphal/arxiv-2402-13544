@@ -5,7 +5,7 @@ public import Mathlib.RingTheory.LaurentSeries
 public import Mathlib.RingTheory.PowerSeries.Substitution
 
 @[expose] public section
-
+set_option maxSynthPendingDepth 3
 namespace Arxiv240213544
 universe u v w
 open scoped TensorProduct PowerSeries LaurentSeries
