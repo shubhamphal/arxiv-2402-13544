@@ -287,7 +287,7 @@ noncomputable def toLaurent (M : BialgRep k A k⟦X⟧) : BialgRep k A k⸨X⸩ 
       (LinearMap.baseChange_mul _ _))) ((congrArg (LinearMap.baseChange k⸨X⸩) M.act.map_zero).trans
       LinearMap.baseChange_zero) (fun a b => (congrArg (LinearMap.baseChange k⸨X⸩) (M.act.map_add a
       b)).trans (LinearMap.baseChange_add _ _))) (fun c => LinearMap.ext fun z =>
-      TensorProduct.induction_on z ((map_zero _).trans (map_zero _).symm) (fun s x => (congrArg
+      TensorProduct.inductionOn z (fun s x => (congrArg
       (s ⊗ₜ[k⟦X⟧] ·) ((LinearMap.congr_fun (M.act.commutes c) x).trans (algebraMap_smul k⟦X⟧ c
       x).symm)).trans ((TensorProduct.smul_tmul (algebraMap k k⟦X⟧ c) s x).symm.trans (congrArg
       (· ⊗ₜ[k⟦X⟧] x) ((Algebra.smul_def (algebraMap k k⟦X⟧ c) s).trans (congrArg (· * s)
@@ -557,9 +557,9 @@ private noncomputable def BialgRep.Iso.tensor {R : Type w} [CommRing R] [Algebra
  r8 k A R} (e₁ : M₁.Iso M₂) (e₂ : N₁.Iso N₂) : (M₁.tensor N₁).Iso (M₂.tensor N₂) :=
   let g:=TensorProduct.congr e₁.1 e₂.1
   let F (P Q:r8 k A R) c:=endTensorAlgHom _ _ (pC P.act Q.act c)
-  ⟨g,fun a (z:M₁.V ⊗[R] N₁.V)=>TensorProduct.induction_on
+  ⟨g,fun a (z:M₁.V ⊗[R] N₁.V)=>TensorProduct.inductionOn
     (motive:=fun c=>g (F M₁ N₁ c z)=F M₂ N₂ c (g z)) (Bialgebra.comulAlgHom k A a)
-    (by simp[F]) (fun p q=>TensorProduct.induction_on z (by simp)
+    (fun p q=>TensorProduct.inductionOn z
       (fun v w=>jH (· ⊗ₜ[R] ·) (e₁.2 p v) (e₂.2 q w)) fun _ _ u v=>by simp[u,v])
     fun _ _ u v=>by simp only[F,map_add,zK] at u v ⊢;rw[u,v]⟩
 private noncomputable def pL {M N : r8 k A k} {W₁ W₂ U₁ U₂} {h₁ : uD M W₁} {h₂ : uD M W₂} {u₁ : uD N
@@ -1518,7 +1518,7 @@ private noncomputable def qH (R : Type*) [CommRing R] (r : ℕ) (a c : R) (hu₁
  - 1 : ℕ) : R) - c))) (hu₂ : IsUnit ((a + ((r - 1 : ℕ) : R) - c) - r)) : ((Fin (r + 1) → R) ⊗[R]
  (Fin 2 → R)) ≃ₗ[R] ((Fin 2 → R) ⊗[R] (Fin (r + 1) → R)) :=
   .ofLinearMap (cA R r a c) (jD R r a c hu₁ hu₂)
-    (zC fun z=>by simpa[cA,jD] using (uB r hu₁ hu₂ z).1)
+    (zC fun z=>by simpa[cA,jD,smul_smul,mul_comm,mul_left_comm,mul_assoc] using (uB r hu₁ hu₂ z).1)
     (zC fun z=>by
      simpa[cA,jD,←map_sub,←map_smul] using zA (cD R _ _) (uB r hu₁ hu₂ (cD R _ _ z)).2)
 private noncomputable abbrev eS (R : Type*) [CommRing R] (a b : R) : ((Fin 2 → R) ⊗[R] (Fin 2 →
@@ -1725,7 +1725,7 @@ private noncomputable abbrev mH (M N : r8 k (sV k) k) [Finite k M.V] [Finite k N
      rw[bW,jS F0,jS eqv,lK];refine dY rfl fun l _=>?_
      rw[jS F0,jS eqv,lK,←sum_range_reflect]
      exact dY rfl fun s h=>by
-      change(aM N).act _ g p*(aM M).act _ f m=g _*f _
+      change(aM M).act _ f m*(aM N).act _ g p=f _*g _
       rw[r6,Nat.sub_sub_self (lt_succ_iff.mp (mem_range.mp h)),iJ N,iJ M]⟩
 private def jU (K M Q : gU k) : Prop:= ∃ (b:K.Hom M) (a:M.Hom Q),jG b.1∧kM a.1
  ∧a.1.comp b.1=0∧finrank k M.V=finrank k K.V+finrank k Q.V
@@ -2399,7 +2399,7 @@ private theorem dQ : ∀ (as : List k), as.Pairwise (fun a c => a - c + 1 ≠ 0)
   have Z:=N i q fun m y l=>show(i⊗ₜ[k]eP ps 1 0 m y:f)∈d from add_sub_cancel_right (i
    ⊗ₜ[k]eP ps 1 0 m y:f) _▸d.sub_mem (O m y▸bm m l) (d.sum_mem fun _ _=>d.smul_mem _
     (Q▸mem_top:_∈j g))
-  exact show d=⊤ from eq_top_iff'.mpr fun z:f=>TensorProduct.induction_on z d.zero_mem (fun v y=>by
+  exact show d=⊤ from eq_top_iff'.mpr fun z:f=>TensorProduct.inductionOn z (fun v y=>by
     rw[uL v,add_tmul]
     exact d.add_mem (d.smul_mem (v 0) (Z▸mem_top:y∈j i)) (d.smul_mem (v 1) (Q▸mem_top : y∈j g)))
    fun _ _=>d.add_mem
@@ -3185,7 +3185,7 @@ private noncomputable abbrev iG (a b : k⟦X⟧):=(LinearMap.id+(a-b)•(cD
  k⟦X⟧ (eJ k) (eJ k)).toLinearMap).baseChange k⸨X⸩
 private lemma qA {M P} [AddCommGroup M] [AddCommGroup P] [Module k⟦X⟧ M] [Module k⸨X⸩ P]
  (f g : (k⸨X⸩ ⊗[k⟦X⟧] M) →ₗ[k⸨X⸩] P) (h : ∀ x, f (1 ⊗ₜ x) = g (1 ⊗ₜ x)) (z) : f z = g z :=
-  TensorProduct.induction_on z (by simp) (fun s x=>by
+  TensorProduct.inductionOn z (fun s x=>by
    rw[←mul_one s,←a9,←lX,map_smul,map_smul,h]) (by simp +contextual)
 private lemma sD (a b : k⟦X⟧) : ∀ z, iG a b (iG b a z) = (1 - b7 (a - b) ^ 2) • z :=
   qA (iG a b∘ₗiG b a) ((1-b7 (a-b)^2)• .id) fun u=>by
@@ -3269,8 +3269,8 @@ private noncomputable def rE {M N : oJ k k⟦X⟧} : Iso (M.tensor
   ⟨e3 M N,bX _ fun p q n _=>
     let f:=e∘ₗ ((M.tensor N).act (tMode k p q n)).baseChange k⸨X⸩
     let g:=(M.toLaurent.tensor N.toLaurent).act (tMode k p q n)∘ₗ e
-    qA f g fun x:M.V ⊗[k⟦X⟧] N.V=>TensorProduct.induction_on (motive:=fun z=>f (m z)=g (m z)) x
-      (by rw[m.map_zero];exact f.map_zero.trans g.map_zero.symm)
+    qA f g fun x:M.V ⊗[k⟦X⟧] N.V=>TensorProduct.inductionOn
+      (motive:=fun z=>f (m z)=g (m z)) x
       (fun v w=>((zA e ((zA m (bW M N p q n v w)).trans (map_sum m ..))).trans (map_sum ..)).trans<|
       (dY rfl fun _ _=>((zA e (map_sum m ..)).trans (map_sum ..)).trans (dY rfl
       fun _ _=>uV M N ..)).trans (bW M.toLaurent N.toLaurent p q n (1 ⊗ₜ v) (1 ⊗ₜ w)).symm)
@@ -3288,7 +3288,7 @@ private lemma sY {m} (S : hY k m) (i j) (z : k⸨X⸩ ⊗[k⟦X⟧] (eJ k ⊗[k�
   (congr_tmul ..).trans (mG _ (funext fun _=>one_mul _) (funext fun _=>one_mul _))
  let a:=(F j i).1
  refine qA (a.toLinearMap∘ₗiG (t8 S i) (t8 S j)) (eS k⸨X⸩ (t9 S i)
-   (t9 S j)∘ₗ(F i j).1.toLinearMap) (fun x=>TensorProduct.induction_on x (by simp)
+   (t9 S j)∘ₗ(F i j).1.toLinearMap) (fun x=>TensorProduct.inductionOn x
    (fun v w=>?_) fun _ _ c d=>by simp only[tmul_add,map_add,c,d]) z
  have h:iG (t8 S i) (t8 S j) (1⊗ₜ(v⊗ₜw))=1⊗ₜ(v⊗ₜw)+b7 (t8 S i - t8 S j)•(1:k⸨X⸩)⊗ₜ(w⊗ₜv):=by
    change(1:k⸨X⸩)⊗ₜ(v⊗ₜ[k⟦X⟧]w+(t8 S i-t8 S j)•(w⊗ₜ[k⟦X⟧]v))=_
@@ -3553,8 +3553,8 @@ private lemma i6 {m} {S : hY k m} {c : List (iX m)} : ∀ x, b6 S c ((b3 S
     let L:=(b6 S (j::c)).toLinearMap.toAddMonoidHom.comp
       (b3 S (j::c)).latEmbed.toAddMonoidHom
     let R:=aA k _∘ₗ (g8 S (j::c)).toLinearMap
-    refine fun x=>TensorProduct.induction_on (motive:=fun z=>L z=R z) x
-      (L.map_zero.trans R.map_zero.symm) (fun v w=>funext fun i=> ?_) fun _ _ a b=>
+    refine fun x=>TensorProduct.inductionOn (motive:=fun z=>L z=R z) x
+      (fun v w=>funext fun i=> ?_) fun _ _ a b=>
       (L.map_add ..).trans ((mG (· + ·) a b).trans (R.map_add ..).symm)
     exact
       have h:(oM S (j::c)).1 ((1:k⸨X⸩) ⊗ₜ (v ⊗ₜ w))=(b7∘v) ⊗ₜ (oM S c).1 ((1 :
@@ -3613,8 +3613,8 @@ private noncomputable def dP {m : ℕ} (S : tS k m) (ε : List (s6 m)) :
           n)).restrictScalars k
         let Q:(b3 S (j::l)).V→ₗ[k]_:=(h (j::l)).toLinearMap∘ₗ(b9 (j::l)).act
           (i p q n)∘ₗ(h (j::l)).symm.toLinearMap∘ₗe (j::l)
-        refine TensorProduct.induction_on (motive:=fun z=>P z=Q z) x (P.map_zero.trans
-          Q.map_zero.symm) (fun v w=>?_) fun _ _ a b=>(P.map_add ..).trans ((mG (· + ·) a
+        refine TensorProduct.inductionOn (motive:=fun z=>P z=Q z) x
+          (fun v w=>?_) fun _ _ a b=>(P.map_add ..).trans ((mG (· + ·) a
           b).trans (Q.map_add ..).symm)
         have H u y r:=(zA d (pI (k:=k) (t8 S) j l u y r)).trans (map_mul d ..)
         have E:(h (j::l)).symm (e (j::l) (v⊗ₜw))=(d∘v)⊗ₜ(h l).symm (e l w):=(h
@@ -4677,7 +4677,7 @@ theorem rank2_deformation_rigidity (S : DeformSpec k 2) (ε : List (intervalJ 2)
  change(U E).coeff r=Finsupp.mapDomain (fun s:ℤ=>(v:ℤ)*s) (Y E).coeff r
  rw[P];by_cases d:∃ s,(v:ℤ)*s=r
  · rcases d with⟨s,rfl⟩
-   rw[Finsupp.mapDomain_apply (mul_right_injective₀ B.ne'),Q];by_cases h:Even s
+   rw[Finsupp.mapDomain_apply_of_injective (mul_right_injective₀ B.ne'),Q];by_cases h:Even s
    · rcases h with⟨q,rfl⟩;rw[jW ⟨v*q,kI ..⟩,jW ⟨q,rfl⟩,
       show(v:ℤ)*(q+q)=2*(v*q) by ring,
         r7 _ mM,show(q+q)/2=q by omega,H,
@@ -6446,7 +6446,7 @@ private lemma xT (P M : f6 k) [d8 k P.V] (hM : t6 k 3 M) (F : Finset (iX 3 →�
  have:=hM.1;by_cases h0:n=0
  · have:=Module.finrank_zero_iff.mp (hn.trans h0)
    have:Subsingleton (P.tensor M).V:= .intro fun a b=>by
-    have z (w:P.V⊗[k]M.V):w=0:=TensorProduct.induction_on w rfl
+    have z (w:P.V⊗[k]M.V):w=0:=TensorProduct.inductionOn w
      (fun _ q=>by rw[Subsingleton.elim q 0,q0]) fun _ _ u v=>by simp[u,v]
     exact(z a).trans (z b).symm
    simp[bI _ (aK k y),fun x=>bI M (aK k x)]

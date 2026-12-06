@@ -132,7 +132,7 @@ noncomputable def toLaurent (M : BialgRep k A k⟦X⟧) : BialgRep k A k⸨X⸩ 
       (LinearMap.baseChange_mul _ _))) ((congrArg (LinearMap.baseChange k⸨X⸩) M.act.map_zero).trans
       LinearMap.baseChange_zero) (fun a b => (congrArg (LinearMap.baseChange k⸨X⸩) (M.act.map_add a
       b)).trans (LinearMap.baseChange_add _ _))) (fun c => LinearMap.ext fun z =>
-      TensorProduct.induction_on z ((map_zero _).trans (map_zero _).symm) (fun s x => (congrArg
+      TensorProduct.inductionOn z (fun s x => (congrArg
       (s ⊗ₜ[k⟦X⟧] ·) ((LinearMap.congr_fun (M.act.commutes c) x).trans (algebraMap_smul k⟦X⟧ c
       x).symm)).trans ((TensorProduct.smul_tmul (algebraMap k k⟦X⟧ c) s x).symm.trans (congrArg
       (· ⊗ₜ[k⟦X⟧] x) ((Algebra.smul_def (algebraMap k k⟦X⟧ c) s).trans (congrArg (· * s)
