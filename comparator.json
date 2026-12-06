@@ -1,0 +1,36 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Arxiv240213544.strong_assoc_implies_assoc",
+    "Arxiv240213544.yangianCoalgebra_laws",
+    "Arxiv240213544.yangianCat_isMonoidalSerreSubcat",
+    "Arxiv240213544.yangianPBW_laws",
+    "Arxiv240213544.deformRmat_laws",
+    "Arxiv240213544.yangianDeform_laws",
+    "Arxiv240213544.yangianDeform_duality",
+    "Arxiv240213544.yangianDeform_isNormal",
+    "Arxiv240213544.yangianDeform_existsUnique_product",
+    "Arxiv240213544.rank1_all_conjectures_hold",
+    "Arxiv240213544.rank2_deformation_rigidity",
+    "Arxiv240213544.mkSpec3_laws",
+    "Arxiv240213544.remark327Spec_laws",
+    "Arxiv240213544.wallSpec3_laws",
+    "Arxiv240213544.qClass_m121_universal",
+    "Arxiv240213544.remark_3_27_negative",
+    "Arxiv240213544.associativity_valuation_obstruction",
+    "Arxiv240213544.not_associativity_resonant",
+    "Arxiv240213544.not_strong_associativity_resonant",
+    "Arxiv240213544.not_associativity_nonuniform",
+    "Arxiv240213544.not_strong_associativity_nonuniform",
+    "Arxiv240213544.qClass_m122_higher_wall",
+    "Arxiv240213544.not_associativity_higher_wall",
+    "Arxiv240213544.not_strong_associativity_higher_wall"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}
